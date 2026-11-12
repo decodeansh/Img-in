@@ -1,0 +1,27 @@
+{
+  "name": "img-in",
+  "version": "1.0.0",
+  "description": "Img-in - Modern Web-based Digital Image Processing and Geometric Transformation Tool",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "image-processing",
+    "canvas",
+    "resize",
+    "rotate",
+    "crop",
+    "dip",
+    "mini-project"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "lucide": "^1.72.0",
+    "vite": "^8.3.8"
+  }
+}

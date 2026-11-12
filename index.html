@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Img-in. – Simple Image Editor</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-logo">
+          <img src="/logo.png" alt="Img-in Logo" class="app-logo-img" />
+          <div class="logo-text">
+            <h1 class="brand-title">Img-in<span class="brand-dot">.</span></h1>
+            <span class="brand-subtitle">Simple Image Editor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Header Actions (Upload, Undo, Redo, Reset, Download) -->
+      <div class="header-right">
+        <button id="btn-header-upload" class="btn btn-secondary" title="Upload new image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Choose Image</span>
+        </button>
+
+        <div class="divider-vertical"></div>
+
+        <div class="btn-group">
+          <button id="btn-undo" class="btn btn-icon btn-secondary" title="Undo (Ctrl+Z)" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+          <button id="btn-redo" class="btn btn-icon btn-secondary" title="Redo (Ctrl+Y)" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+
+        <button id="btn-reset-image" class="btn btn-secondary btn-icon" title="Reset to original uploaded image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+            <path d="M8 16H3v5"></path>
+          </svg>
+        </button>
+
+        <div class="divider-vertical"></div>
+
+        <button id="btn-export-modal" class="btn btn-primary" title="Download edited image (Ctrl+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace (2-Column Layout) -->
+    <div class="workspace-layout">
+      <!-- Left Sidebar: Edit Tools -->
+      <aside class="sidebar">
+        <!-- Navigation Tabs -->
+        <nav class="tool-tabs" role="tablist">
+          <button class="tool-tab active" data-tab="resize" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 3 9 9 3 9"/><polyline points="15 21 15 15 21 15"/></svg>
+            <span>Resize</span>
+          </button>
+          <button class="tool-tab" data-tab="rotate" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Rotate</span>
+          </button>
+          <button class="tool-tab" data-tab="crop" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
+            <span>Crop</span>
+          </button>
+          <button class="tool-tab" data-tab="history" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>History</span>
+          </button>
+        </nav>
+
+        <!-- Tool Panels -->
+        <div class="panel-container">
+          
+          <!-- RESIZE PANEL -->
+          <div id="panel-resize" class="tool-panel active">
+            <div class="panel-header">
+              <h2 class="panel-title">Resize Image</h2>
+              <p class="panel-subtitle">Change image dimensions in pixels or percentages.</p>
+            </div>
+
+            <!-- Dimensions -->
+            <div class="panel-section">
+              <label class="section-label">Dimensions</label>
+              <div class="dimensions-inputs">
+                <div class="input-with-label">
+                  <span class="input-prefix">W</span>
+                  <input type="number" id="resize-width" min="1" max="16384" placeholder="Width" />
+                  <span class="input-suffix">px</span>
+                </div>
+
+                <!-- Aspect Ratio Lock Toggle -->
+                <button id="btn-aspect-lock" class="btn btn-icon btn-secondary active" title="Maintain aspect ratio: Locked" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </button>
+
+                <div class="input-with-label">
+                  <span class="input-prefix">H</span>
+                  <input type="number" id="resize-height" min="1" max="16384" placeholder="Height" />
+                  <span class="input-suffix">px</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Resize Chips -->
+            <div class="panel-section">
+              <label class="section-label">Quick resize</label>
+              <div class="preset-grid">
+                <button class="btn btn-chip btn-resize-percent" data-percent="25">25%</button>
+                <button class="btn btn-chip btn-resize-percent" data-percent="50">50%</button>
+                <button class="btn btn-chip btn-resize-percent" data-percent="75">75%</button>
+                <button class="btn btn-chip btn-resize-percent" data-percent="100">100%</button>
+                <button class="btn btn-chip btn-resize-percent" data-percent="150">150%</button>
+                <button class="btn btn-chip btn-resize-percent" data-percent="200">200%</button>
+              </div>
+            </div>
+
+            <!-- Advanced Options (Collapsible) -->
+            <details class="advanced-details">
+              <summary class="advanced-summary">Advanced options</summary>
+              <div class="advanced-content">
+                <div class="panel-section">
+                  <label class="section-label" for="select-dimension-preset">Standard size presets</label>
+                  <select id="select-dimension-preset" class="select-control">
+                    <option value="">Select standard size...</option>
+                    <option value="1920x1080">Full HD (1920 × 1080)</option>
+                    <option value="1280x720">HD (1280 × 720)</option>
+                    <option value="1080x1080">Square (1080 × 1080)</option>
+                    <option value="800x600">Standard (800 × 600)</option>
+                    <option value="640x480">Web (640 × 480)</option>
+                  </select>
+                </div>
+                <div class="panel-section">
+                  <label class="section-label" for="select-interpolation">Scaling mode</label>
+                  <select id="select-interpolation" class="select-control">
+                    <option value="smooth">Smooth (High quality)</option>
+                    <option value="pixelated">Nearest neighbor (Pixelated / Crisp)</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <button id="btn-apply-resize" class="btn btn-primary btn-block">
+              <span>Apply Resize</span>
+            </button>
+          </div>
+
+          <!-- ROTATE PANEL -->
+          <div id="panel-rotate" class="tool-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Rotate Image</h2>
+              <p class="panel-subtitle">Turn or flip your image.</p>
+            </div>
+
+            <!-- Quick Rotations -->
+            <div class="panel-section">
+              <label class="section-label">Quick rotate</label>
+              <div class="btn-grid-3">
+                <button id="btn-rotate-left" class="btn btn-secondary btn-tool-action" title="Rotate 90° Left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 2v6h6M2.66 15.57a10 10 0 1 0 .57-8.38l-5.67-5.67"/></svg>
+                  <span>90° Left</span>
+                </button>
+                <button id="btn-rotate-right" class="btn btn-secondary btn-tool-action" title="Rotate 90° Right">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  <span>90° Right</span>
+                </button>
+                <button id="btn-rotate-180" class="btn btn-secondary btn-tool-action" title="Rotate 180°">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85.83 6.72 2.24L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+                  <span>180°</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Flip / Reflection -->
+            <div class="panel-section">
+              <label class="section-label">Flip</label>
+              <div class="btn-grid-2">
+                <button id="btn-flip-h" class="btn btn-secondary btn-tool-action" title="Flip horizontally">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M20 7l-5 5 5 5M4 7l5 5-5 5"/></svg>
+                  <span>Flip Horizontal</span>
+                </button>
+                <button id="btn-flip-v" class="btn btn-secondary btn-tool-action" title="Flip vertically">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>
+                  <span>Flip Vertical</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Angle Slider -->
+            <div class="panel-section">
+              <div class="section-label-with-tip">
+                <label class="section-label" for="rotate-slider">Custom angle</label>
+                <button id="btn-reset-angle" class="btn-text-xs" title="Reset angle to 0°">Reset</button>
+              </div>
+
+              <div class="slider-with-number">
+                <input type="range" id="rotate-slider" min="0" max="360" step="1" value="0" class="range-slider" />
+                <div class="number-input-unit">
+                  <input type="number" id="rotate-number" min="0" max="360" value="0" />
+                  <span class="unit">°</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Background color for custom angles -->
+            <div class="panel-section">
+              <label class="section-label" for="select-corner-bg">Corner background</label>
+              <select id="select-corner-bg" class="select-control">
+                <option value="transparent">Transparent</option>
+                <option value="#ffffff">White</option>
+                <option value="#000000">Black</option>
+              </select>
+            </div>
+
+            <button id="btn-apply-rotation" class="btn btn-primary btn-block">
+              <span>Apply Rotation</span>
+            </button>
+          </div>
+
+          <!-- CROP PANEL -->
+          <div id="panel-crop" class="tool-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Crop Image</h2>
+              <p class="panel-subtitle">Select and cut an area of the image.</p>
+            </div>
+
+            <!-- Crop Mode Activation Button -->
+            <div class="panel-section">
+              <button id="btn-start-crop" class="btn btn-secondary btn-block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
+                <span>Enter Crop Mode</span>
+              </button>
+            </div>
+
+            <!-- Aspect Ratio Presets -->
+            <div class="panel-section">
+              <label class="section-label">Aspect ratio</label>
+              <div class="preset-grid">
+                <button class="btn btn-chip btn-aspect-preset active" data-ratio="free">Free</button>
+                <button class="btn btn-chip btn-aspect-preset" data-ratio="1:1">1:1 Square</button>
+                <button class="btn btn-chip btn-aspect-preset" data-ratio="4:3">4:3</button>
+                <button class="btn btn-chip btn-aspect-preset" data-ratio="16:9">16:9</button>
+                <button class="btn btn-chip btn-aspect-preset" data-ratio="3:2">3:2</button>
+                <button class="btn btn-chip btn-aspect-preset" data-ratio="2:3">2:3</button>
+              </div>
+            </div>
+
+            <!-- Precision Coordinates (Optional / Collapsible or Clean Inputs) -->
+            <details class="advanced-details">
+              <summary class="advanced-summary">Crop dimensions (px)</summary>
+              <div class="crop-coords-grid">
+                <div class="input-with-label">
+                  <span class="input-prefix">X</span>
+                  <input type="number" id="crop-coord-x" min="0" value="0" />
+                </div>
+                <div class="input-with-label">
+                  <span class="input-prefix">Y</span>
+                  <input type="number" id="crop-coord-y" min="0" value="0" />
+                </div>
+                <div class="input-with-label">
+                  <span class="input-prefix">W</span>
+                  <input type="number" id="crop-coord-w" min="1" value="0" />
+                </div>
+                <div class="input-with-label">
+                  <span class="input-prefix">H</span>
+                  <input type="number" id="crop-coord-h" min="1" value="0" />
+                </div>
+              </div>
+            </details>
+
+            <div class="panel-section">
+              <button id="btn-reset-crop" class="btn btn-secondary btn-sm btn-block">
+                <span>Reset Selection</span>
+              </button>
+            </div>
+
+            <!-- Crop Execution Actions -->
+            <div class="panel-actions-row">
+              <button id="btn-cancel-crop" class="btn btn-secondary flex-1">
+                <span>Cancel</span>
+              </button>
+              <button id="btn-apply-crop" class="btn btn-primary flex-1">
+                <span>Apply Crop</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- HISTORY PANEL -->
+          <div id="panel-history" class="tool-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">History</h2>
+              <p class="panel-subtitle">Review past steps or jump back to any point.</p>
+            </div>
+
+            <div class="panel-section flex-grow">
+              <div id="history-list" class="history-list">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <div class="panel-actions-row">
+              <button id="btn-history-undo" class="btn btn-secondary flex-1" disabled>
+                <span>Undo</span>
+              </button>
+              <button id="btn-history-redo" class="btn btn-secondary flex-1" disabled>
+                <span>Redo</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Center Image Preview Area -->
+      <main class="canvas-workspace">
+        
+        <!-- Active File Info Bar (Subtle & Clean) -->
+        <div id="file-info-bar" class="file-info-bar hidden">
+          <div class="info-pill info-filename" title="File name">
+            <span id="info-name-text">image.png</span>
+          </div>
+          <span class="info-dot">•</span>
+          <div class="info-pill" title="Dimensions">
+            <span id="info-dimensions-text">1920 × 1080 px</span>
+          </div>
+          <span class="info-dot">•</span>
+          <div class="info-pill" title="Aspect Ratio">
+            <span id="info-aspect-text">16:9</span>
+          </div>
+          <span class="info-dot">•</span>
+          <div class="info-pill" title="File Size">
+            <span id="info-size-text">1.2 MB</span>
+          </div>
+          <span class="info-dot">•</span>
+          <div class="info-pill">
+            <span id="info-format-text" class="format-badge">PNG</span>
+          </div>
+
+          <!-- Small In-Canvas Compare Button -->
+          <div class="info-bar-actions">
+            <button id="btn-compare-slider" class="btn btn-secondary btn-xs" title="Compare original and edited image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+              <span>Compare</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas Container & Viewport -->
+        <div id="canvas-container" class="canvas-container">
+          
+          <!-- Empty State (Clean & Minimal) -->
+          <div id="empty-state" class="empty-state">
+            <div class="upload-dropzone" id="upload-dropzone">
+              <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" class="hidden" />
+              
+              <div class="upload-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+
+              <h2 class="upload-heading">Upload an image</h2>
+              <p class="upload-subheading">Drag and drop your image here, or browse files</p>
+
+              <button id="btn-browse-files" class="btn btn-primary btn-lg">
+                <span>Choose Image</span>
+              </button>
+
+              <p class="upload-formats">Supports JPG, PNG and WEBP</p>
+            </div>
+          </div>
+
+          <!-- The HTML5 Image Canvas Element -->
+          <canvas id="main-canvas" class="main-canvas hidden"></canvas>
+
+        </div>
+
+        <!-- Floating Zoom Toolbar -->
+        <div id="viewport-toolbar" class="viewport-toolbar hidden">
+          <button id="btn-zoom-out" class="btn btn-icon btn-secondary btn-sm" title="Zoom Out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          
+          <button id="btn-zoom-val" class="zoom-indicator-btn" title="Reset zoom to 100%">100%</button>
+          
+          <button id="btn-zoom-in" class="btn btn-icon btn-secondary btn-sm" title="Zoom In">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+
+          <div class="divider-vertical"></div>
+
+          <button id="btn-zoom-fit" class="btn btn-secondary btn-sm" title="Fit image to screen">
+            <span>Fit</span>
+          </button>
+          <button id="btn-zoom-100" class="btn btn-secondary btn-sm" title="Actual size (100%)">
+            <span>100%</span>
+          </button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD / EXPORT MODAL -->
+  <div id="modal-export" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-export-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-export-title" class="modal-title">Download Image</h3>
+        <button id="btn-close-export" class="modal-close" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Filename Input -->
+        <div class="form-group">
+          <label class="form-label" for="export-filename">File name</label>
+          <input type="text" id="export-filename" class="text-input" placeholder="my-image" />
+        </div>
+
+        <!-- Format Selector -->
+        <div class="form-group">
+          <label class="form-label">Format</label>
+          <div class="format-options-row">
+            <label class="format-option">
+              <input type="radio" name="export-format-radio" value="image/png" checked />
+              <span>PNG</span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="export-format-radio" value="image/jpeg" />
+              <span>JPG</span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="export-format-radio" value="image/webp" />
+              <span>WEBP</span>
+            </label>
+          </div>
+          <!-- Hidden select for compatibility with ExportModule -->
+          <select id="export-format" class="hidden">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WEBP</option>
+          </select>
+        </div>
+
+        <!-- Quality Slider (for JPG / WEBP) -->
+        <div id="export-quality-group" class="form-group" style="display: none;">
+          <div class="section-label-with-tip">
+            <label class="form-label" for="export-quality">Quality</label>
+            <span id="export-quality-val" class="badge-tip">92%</span>
+          </div>
+          <div class="quality-slider-wrapper">
+            <span class="quality-tag">Low</span>
+            <input type="range" id="export-quality" min="10" max="100" value="92" class="range-slider" />
+            <span class="quality-tag">High</span>
+          </div>
+        </div>
+
+        <!-- File Size info -->
+        <div class="export-summary-box">
+          <span class="summary-label">Estimated file size:</span>
+          <span id="export-size-badge" class="summary-value font-mono">Calculating...</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-copy-clipboard" class="btn btn-secondary btn-sm" title="Copy image to clipboard">
+          <span>Copy to Clipboard</span>
+        </button>
+        <button id="btn-cancel-export" class="btn btn-secondary">Cancel</button>
+        <button id="btn-download-image" class="btn btn-primary">
+          <span>Download</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="modal-reset" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Reset Image?</h3>
+        <button id="btn-close-reset" class="modal-close" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary">Are you sure you want to discard all your edits and return to the original image?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-reset" class="btn btn-secondary">Cancel</button>
+        <button id="btn-confirm-reset" class="btn btn-danger">Reset Image</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
