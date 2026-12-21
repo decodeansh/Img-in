@@ -29,8 +29,6 @@
 
 ![Img-in Application Preview](docs/preview.png)
 
-> **Screenshot placeholder:** Save a screenshot of the editor at `docs/preview.png` and uncomment the image tag above to display it here.
-
 Live application: **[https://img-in.netlify.app/](https://img-in.netlify.app/)**
 
 ---
