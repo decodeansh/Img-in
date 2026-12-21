@@ -1,111 +1,141 @@
-# Img-in. – Simple Image Editor
+<div align="center">
+  <img src="public/logo.png" alt="Img-in Logo" width="84" height="84" />
 
-A clean, fast, browser-based image editing tool built with **HTML5 Canvas**, **Vanilla JavaScript**, and **CSS3**.
+  <h1>Img-in.</h1>
 
-Designed as a straightforward web application for essential image transformations: **Resizing**, **Rotation**, and **Cropping**. All processing takes place locally in your browser.
+  <p>
+    A fast, privacy-first, browser-based image editor for resizing, rotating, flipping, and cropping images — processed 100% locally via the HTML5 Canvas API.
+  </p>
 
-*(Developed as a college mini-project for Digital Image Processing).*
+  <p>
+    <a href="https://img-in.netlify.app/">
+      <img src="https://img.shields.io/badge/Live%20Demo-img--in.netlify.app-2563EB?style=for-the-badge&logo=netlify&logoColor=white" alt="Live Demo" />
+    </a>
+  </p>
 
----
-
-## ✨ Features
-
-### 1. Image Upload
-- **Drag-and-Drop Dropzone**: Drag and drop any image into the workspace.
-- **File Picker**: Open images directly from your computer.
-- **Clipboard Paste (`Ctrl + V`)**: Paste images directly from the system clipboard.
-- **Supported Formats**: `JPG`, `PNG`, `WEBP`, `BMP`, and `GIF`.
-- **Live Image Details**: Displays file name, dimensions, aspect ratio, and file size.
-
-### 2. Image Resizing
-- **Custom Dimensions**: Resize by entering custom width and height in pixels.
-- **Maintain Aspect Ratio**: Toggle aspect ratio lock to automatically adjust the opposite dimension.
-- **Quick Resize Presets**: One-click scaling presets: `25%`, `50%`, `75%`, `100%`, `150%`, and `200%`.
-- **Standard Presets**: Presets for Full HD (`1920×1080`), HD (`1280×720`), Square (`1080×1080`), and more.
-- **Quality Resampling**: Smooth (Bicubic/Bilinear with stepped downscaling) or Nearest Neighbor (pixelated).
-
-### 3. Image Rotation & Flip
-- **Quick Rotate**: Instant 90° Left, 90° Right, and 180° rotations.
-- **Flip**: Flip horizontally or vertically.
-- **Custom Angle Slider**: Continuous 0° to 360° rotation with numeric input.
-- **Automatic Boundary Sizing**: Canvas dynamically expands so rotated corners are never clipped.
-- **Corner Background**: Choose between transparent, white, or black background for rotated corners.
-
-### 4. Interactive Cropping
-- **Interactive Crop Box**: Drag and resize the crop selection with 8 bounding handles.
-- **Aspect Ratio Presets**: `Free`, `1:1 Square`, `4:3`, `16:9`, `3:2`, and `2:3`.
-- **Composition Grid**: Rule of thirds overlay grid.
-- **Precision Inputs**: Manually specify exact X, Y, Width, and Height coordinates.
-
-### 5. History & Undo / Redo
-- **Undo (`Ctrl + Z`) & Redo (`Ctrl + Y`)**: Easily step backward or forward through any edits.
-- **History List**: Review applied actions and jump back to any previous state.
-- **Reset Image**: Return to the original uploaded image with a confirmation prompt.
-
-### 6. Before / After Comparison
-- **Compare Slider**: Click "Compare" to drag an interactive divider across the canvas to inspect edits against the original image.
-
-### 7. Download & Export
-- **Formats**: Save as `PNG` (lossless), `JPG` (compressed), or `WEBP`.
-- **Quality Control**: Slider to adjust output quality for JPG and WEBP.
-- **Estimated File Size**: Real-time file size calculation before downloading.
-- **Copy to Clipboard**: Quick-copy the edited image directly to your clipboard.
+  <p>
+    <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+    <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/Canvas%20API-2D-4B5563?style=flat-square" alt="HTML5 Canvas 2D API" />
+    <img src="https://img.shields.io/badge/Vite-8.3-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/License-MIT-16A34A?style=flat-square" alt="MIT License" />
+  </p>
+</div>
 
 ---
 
-## 🛠️ Technologies Used
+## Preview
 
-- **HTML5 & Canvas 2D API** (`CanvasRenderingContext2D`)
-- **Vanilla JavaScript (ES Modules)**
-- **CSS3** (Clean, minimal light theme)
-- **Vite** (Local development and production bundling)
+<!-- Drop a screenshot at docs/preview.png and uncomment the line below -->
+<!-- ![Img-in Application Preview](docs/preview.png) -->
 
----
+> **Screenshot placeholder:** Save a screenshot of the editor at `docs/preview.png` and uncomment the image tag above to display it here.
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js (v18 or higher)
-- npm
-
-### Installation
-```bash
-npm install
-```
-
-### Running Locally
-```bash
-npm run dev
-```
-Open **[http://localhost:5173/](http://localhost:5173/)** in your browser.
-
-### Running Tests
-```bash
-npm test
-```
-
-### Production Build
-```bash
-npm run build
-```
-Builds the static files into the `dist/` directory, ready to deploy to Netlify, Vercel, or GitHub Pages.
+Live application: **[https://img-in.netlify.app/](https://img-in.netlify.app/)**
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## Key Features
+
+- **Local Image Upload** — Upload via file picker, drag-and-drop, or clipboard paste (`Ctrl+V`). Supports `JPG`, `PNG`, `WEBP`, `GIF`, `BMP`, and `SVG` with live metadata (filename, dimensions, aspect ratio, file size, format) and validation for unsupported/corrupted files.
+- **Image Resizing** — Custom pixel dimensions with aspect ratio lock/unlock, quick percentage presets (`25%`, `50%`, `75%`, `100%`, `150%`, `200%`), and collapsible standard size presets (`1920×1080`, `1280×720`, `1080×1080`, `800×600`, `640×480`) with smooth (stepped downscaling) or nearest-neighbor scaling modes.
+- **Rotation & Flip** — Instant `90° Left`, `90° Right`, and `180°` rotations, horizontal and vertical flips, plus a `0°–360°` custom angle slider with automatic bounding-box expansion and configurable corner background (transparent, white, or black).
+- **Interactive Cropping** — 8-handle resizable crop box with a rule-of-thirds grid, click-and-drag repositioning, aspect ratio presets (`Free`, `1:1`, `4:3`, `16:9`, `3:2`, `2:3`), and collapsible pixel coordinate inputs (`X`, `Y`, `W`, `H`).
+- **Undo, Redo & History** — Snapshot-based history stack (up to 25 states) with `Ctrl+Z` / `Ctrl+Y` support and a clickable History timeline to jump directly to any previous step.
+- **Reset & Before/After Compare** — Confirmation-guarded reset back to the original uploaded image, plus a draggable split comparison slider synced across zoom and pan states.
+- **Viewport Controls** — Cursor-centered mouse wheel zoom, zoom toolbar (`Fit`, `100%`, zoom in/out), and `Space + Drag` (or middle-mouse drag) panning.
+- **Export & Download** — Export as `PNG`, `JPG`, or `WEBP` with quality slider (for `JPG`/`WEBP`), real-time estimated file size, automatic filename extension handling, and one-click copy to clipboard.
+- **100% Client-Side** — No backend, no uploads to external servers; all editing happens directly in the browser.
+
+---
+
+## Keyboard Shortcuts
 
 | Shortcut | Action |
-|---|---|
-| `Ctrl + Z` / `Cmd + Z` | Undo |
-| `Ctrl + Y` / `Ctrl + Shift + Z` | Redo |
-| `Ctrl + S` / `Cmd + S` | Open Download modal |
-| `Ctrl + O` / `Cmd + O` | Choose Image |
-| `Ctrl + V` / `Cmd + V` | Paste Image from Clipboard |
-| `Escape` | Cancel active crop or close dialog |
-| `Mouse Wheel` | Zoom in / Zoom out |
+| --- | --- |
+| `Ctrl+Z` / `Cmd+Z` | Undo last change |
+| `Ctrl+Y` / `Ctrl+Shift+Z` | Redo change |
+| `Ctrl+S` / `Cmd+S` | Open Download modal |
+| `Ctrl+O` / `Cmd+O` | Choose image |
+| `Ctrl+V` / `Cmd+V` | Paste image from clipboard |
+| `Escape` | Cancel crop / exit compare / close modal |
+| `Mouse Wheel` | Zoom in / out |
 | `Space + Drag` | Pan canvas |
 
 ---
 
-## 📄 License
-MIT License. Created for educational coursework and personal image editing.
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** v18+
+- **npm**
+
+### Local Development
+
+```bash
+# Clone the repository
+git clone https://github.com/decodeansh/Img-in.git
+cd Img-in
+
+# Install dependencies
+npm install
+
+# Start the Vite development server (http://localhost:3000)
+npm run dev
+```
+
+### Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the local Vite dev server on port `3000` |
+| `npm run build` | Builds the production bundle into `dist/` |
+| `npm run preview` | Previews the production build locally |
+| `npm test` | Runs the unit, history, workflow, and DOM integrity tests via `node --test` |
+
+---
+
+## Project Structure
+
+```text
+Img-in/
+├── index.html                  # Application markup and modals
+├── package.json                # Project metadata, scripts, and devDependencies
+├── vite.config.js              # Vite server and build configuration
+├── LICENSE                     # MIT License
+├── README.md                   # Documentation
+├── public/
+│   ├── favicon.svg             # SVG favicon
+│   └── logo.png                # Application logo
+├── src/
+│   ├── main.js                 # App bootstrap, event wiring, keyboard shortcuts
+│   ├── style.css               # Minimal light-theme design system and layout
+│   ├── modules/
+│   │   ├── imageManager.js     # Core canvas state, file loading, zoom & pan
+│   │   ├── resize.js           # Pixel resizing, aspect lock, presets, scaling
+│   │   ├── rotate.js           # Orthogonal/custom rotation and flip transforms
+│   │   ├── crop.js             # Interactive 8-handle crop overlay and execution
+│   │   ├── compare.js          # Before/after split comparison slider
+│   │   ├── history.js          # Snapshot-based undo/redo history stack
+│   │   ├── export.js           # PNG/JPG/WEBP export, quality, size estimate, clipboard
+│   │   └── toast.js            # Toast notification manager
+│   └── utils/
+│       └── helpers.js          # Formatting, clamping, and rotation bounding-box math
+└── test/
+    ├── dom_integrity.test.js   # Verifies JS DOM IDs and built assets
+    ├── history.test.js         # Undo/redo stack tests
+    ├── unit.test.js            # Helper and geometry math tests
+    └── workflow.test.js        # Multi-step transformation workflow tests
+```
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+## Author
+
+**Ansh Kumar** — [@decodeansh](https://github.com/decodeansh)
